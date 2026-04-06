@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:5184
+
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{"username": "createdat", "email": "johnjwt@jwt.com", "password": "12345678"}
+
+###
+
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{"email": "johnjwt@jwt.com", "password": "12345678"}
+###
+POST {{baseUrl}}/logout
+Content-Type: application/json
+
+{"refreshToken": "jwttest_7115cc8-bfd6-47c7-9909-a94264c2b9d9"}

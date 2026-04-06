@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "TbD7NtWTW+v9+0p21szNNG/uCrwIQCSLse+kh8Smjh8=",
+  "Source": "dotnet_forum_server",
+  "BasePath": "_content/dotnet_forum_server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
