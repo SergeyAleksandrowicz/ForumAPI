@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("dotnet_forum_server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c6bcd72409014ce2e471a2be854d0709a75637e3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f38229eec5867a295a4efdade0c5e867f730b501")]
 [assembly: System.Reflection.AssemblyProductAttribute("dotnet_forum_server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("dotnet_forum_server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

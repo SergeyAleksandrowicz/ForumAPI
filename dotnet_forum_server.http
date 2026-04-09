@@ -52,3 +52,7 @@ Authorization: Bearer {{accessToken}}
 DELETE {{baseUrl}}/posts/1
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
+
+###
+GET {{baseUrl}}/posts/
+Content-Type: application/json

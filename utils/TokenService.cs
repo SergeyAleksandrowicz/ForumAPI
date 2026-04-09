@@ -10,7 +10,8 @@ public class TokenService
             Subject = new System.Security.Claims.ClaimsIdentity(new[]
             {
                 new System.Security.Claims.Claim("id", user.Id.ToString()),
-                new System.Security.Claims.Claim("username", user.Username)
+                new System.Security.Claims.Claim("username", user.Username),
+                new System.Security.Claims.Claim("role",user.Role)
             }),
             Expires = DateTime.UtcNow.AddMinutes(15),
             SigningCredentials = new Microsoft.IdentityModel.Tokens.SigningCredentials(

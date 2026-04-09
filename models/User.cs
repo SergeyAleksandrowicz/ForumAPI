@@ -9,4 +9,5 @@ public class User
     public string? RefreshToken { get; set; }
     public DateTime? RefreshTokenExpiry { get; set; }
     public DateTime? CreatedAt {get; set;}
+    public string Role {get;set;} = "user";
 }

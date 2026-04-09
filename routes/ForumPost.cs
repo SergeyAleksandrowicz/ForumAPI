@@ -7,12 +7,20 @@ public class ForumPost
 {
     public static void MapPostEndpoints(WebApplication app)
     {
-        app.MapGet("/posts/{id}", (int id,ForumDBContext db) =>
+        app.MapGet("/posts/", async (ForumDBContext db) =>
         {
-            var post = db.Posts.FirstOrDefaultAsync(p=>p.Id==id);
+           var posts = await db.Posts.OrderByDescending(p=>p.CreatedAt).Select(p=> new
+           {
+               p.Id,p.Content,p.CreatedAt,p.Likes,p.AuthorId
+           }).ToListAsync(); 
+           return Results.Ok(posts);
+        });
+        app.MapGet("/posts/{id}", async (int id,ForumDBContext db) =>
+        {
+            var post = await db.Posts.FirstOrDefaultAsync(p=>p.Id==id);
             if(post==null) 
                 return Results.NotFound();
-            return Results.Ok();
+            return Results.Ok(new {post.Id, post.Content, post.CreatedAt,post.Likes,post.AuthorId});
         });
         app.MapPost("/posts", [Authorize] async (AddPostRequest request, ForumDBContext db, HttpContext http) =>
         {
