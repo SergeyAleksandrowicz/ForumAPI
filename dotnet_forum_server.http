@@ -1,4 +1,6 @@
 @baseUrl = http://localhost:5184
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEiLCJ1c2VybmFtZSI6ImNyZWF0ZWRhdCIsIm5iZiI6MTc3NTUwMjMxMiwiZXhwIjoxNzc1NTAzMjEyLCJpYXQiOjE3NzU1MDIzMTJ9.KvfCqyYkD6wwpHZ83xB609ZUxBOYVXgfpaQlXYtaXdc
+@postId = 1
 
 POST {{baseUrl}}/register
 Content-Type: application/json
@@ -16,3 +18,37 @@ POST {{baseUrl}}/logout
 Content-Type: application/json
 
 {"refreshToken": "jwttest_7115cc8-bfd6-47c7-9909-a94264c2b9d9"}
+
+###
+POST {{baseUrl}}/posts
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEiLCJ1c2VybmFtZSI6ImNyZWF0ZWRhdCIsIm5iZiI6MTc3NTUwMTIxMSwiZXhwIjoxNzc1NTAyMTExLCJpYXQiOjE3NzU1MDEyMTF9.JAsrYpnEPb5dWneW14zxXxbDgcMG9xIXRnLYaAe-qcQ
+
+{"content": "meow meow meow"}
+
+###
+# PATCH post - success case (update existing post as owner)
+PATCH {{baseUrl}}/posts/{{postId}}
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{"content": "updated post content"}
+
+###
+# PATCH post - unauthorized (missing access token)
+PATCH {{baseUrl}}/posts/{{postId}}
+Content-Type: application/json
+
+{"content": "should fail without token"}
+
+###
+# PATCH post - not found (id that should not exist)
+PATCH {{baseUrl}}/posts/999999
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{"content": "should fail with 404 when implemented"}
+###
+DELETE {{baseUrl}}/posts/1
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}

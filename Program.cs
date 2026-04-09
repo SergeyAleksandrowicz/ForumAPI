@@ -24,4 +24,5 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 AuthEndpoints.MapAuthEndpoints(app); 
+ForumPost.MapPostEndpoints(app);
 app.Run();

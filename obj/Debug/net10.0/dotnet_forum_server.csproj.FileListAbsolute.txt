@@ -46,3 +46,4 @@
 /Users/aleksander/Projects/dotnet_forum_server/bin/Debug/net10.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 /Users/aleksander/Projects/dotnet_forum_server/bin/Debug/net10.0/Microsoft.IdentityModel.Tokens.dll
 /Users/aleksander/Projects/dotnet_forum_server/bin/Debug/net10.0/System.IdentityModel.Tokens.Jwt.dll
+/Users/aleksander/Projects/dotnet_forum_server/obj/Debug/net10.0/dotnet_forum_server.sourcelink.json
